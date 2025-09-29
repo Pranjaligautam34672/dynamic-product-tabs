@@ -1,0 +1,812 @@
+{% schema %}
+{
+  "name": "Product Tabs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_main",
+      "label": "Main Heading Text",
+      "default": "SOULFUEL"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "highlight_text",
+      "label": "Highlight Text",
+      "default": "Products"
+    },
+    {
+      "type": "color",
+      "id": "highlight_bg_color",
+      "label": "Highlight Background Color",
+      "default": "#F7CD6F"
+    },
+    {
+      "type": "color",
+      "id": "highlight_text_color",
+      "label": "Highlight Text Color",
+      "default": "#1A5A60"
+    },
+    {
+      "type": "image_picker",
+      "id": "small_icon",
+      "label": "Small Green Icon"
+    },
+    {
+      "type": "image_picker",
+      "id": "green_tick_image",
+      "label": "Green Tick Icon"
+    },
+  
+    {
+      "type": "color",
+      "id": "tab_active_color",
+      "label": "Active Tab Text Color",
+      "default": "#ff6e40"
+    },
+    {
+      "type": "color",
+      "id": "tab_inactive_color",
+      "label": "Inactive Tab Text Color",
+      "default": "#005f5f"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Tab Title",
+          "default": "SKIN & HAIR"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Select Collection"
+        },
+        {
+          "type": "range",
+          "id": "product_limit",
+          "label": "Number of Products to Show",
+          "min": 1,
+          "max": 20,
+          "default": 6
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Tabbed Collections",
+      "category": "Custom"
+    }
+  ]
+}
+
+{% endschema %}
+
+<style>
+  .product-tabs-container {
+    background-color: {{ section.settings.background_color }};
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .main-heading {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+
+  .highlight-text {
+    background-color: {{ section.settings.highlight_bg_color }};
+    color: {{ section.settings.highlight_text_color }};
+    padding: 5px 12px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-left: 8px;
+  }
+
+  .highlight-text img.tick-icon {
+    vertical-align: middle;
+    margin-left: 6px;
+    width: 20px;
+    height: 20px;
+  }
+
+
+
+  .tab-button.active {
+    color: {{ section.settings.tab_active_color }};
+    border-color: {{ section.settings.tab_active_color }};
+  }
+
+  .tab-content {
+    display: none;
+  }
+
+  .tab-content.active {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    padding: 0px;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.2s ease;
+    position:relative;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    
+  }
+
+  .product-card img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+  }
+
+  .product-price {
+    color: #222;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .product-price s {
+    color: #888;
+    margin-right: 5px;
+  }
+
+
+.highlight-text {
+
+  font-weight: 600;
+    font-size: 40px;
+    padding: 0px 10px;
+    display: inline-block;
+    font-family: 'Argentum Sans';
+    transform: rotate(355deg);
+    position: absolute;
+    top: 0%;
+    z-index: -1;
+    left: 44%;
+    line-height: 40px;
+
+}
+
+head-part {
+    padding-bottom: 140px;
+    position: relative;
+    z-index: 1;
+}
+heading-highlight {
+    font-weight: 600;
+    font-size: 40px;
+    padding: 0px 10px;
+    display: inline-block;
+    font-family: 'Argentum Sans';
+    transform: rotate(355deg);
+    position: absolute;
+    top: 0%;
+    z-index: -1;
+    left: 44%;
+    line-height: 40px;
+}
+small-icon {
+    width: 30px;
+    margin-bottom: 10px;
+    filter: hue-rotate(90deg) saturate(3);
+    position: absolute;
+    right: 24%;
+    top: 0%;
+}
+
+.new-testimonial-head-part1 {
+    position: relative;
+    z-index: 1;
+}
+
+
+.new-testimonial-heading-normal1 {
+  font-weight: 700;
+  font-size: 40px;
+  margin: 0;
+  text-align: center;
+  font-family: 'Argentum Sans';
+  font-weight: 600;
+  line-height: 100%;
+}
+
+.new-testimonial-highlight-yellow1 {
+  text-align: center;
+}
+
+.new-testimonial-heading-highlight1 {
+    font-weight: 600;
+    font-size: 40px;
+    padding: 0px 10px;
+    display: inline-block;
+    font-family: 'Argentum Sans';
+    transform: rotate(355deg);
+    position: absolute;
+    left: 44%;
+    line-height: 40px;
+    top: 0;
+    z-index: -1;
+}
+
+.product-tabs-container {
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;
+}
+img.new-testimonial-small-icon1 {
+    position: absolute;
+    right: 31%;
+    bottom: 0%;
+}
+.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin: 50px 0;
+    padding-top: 40px;
+}
+.product-tabs-container.page-width {
+    margin-block: 80px;
+}
+.tab-button {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    color: #005f5f;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+    font-family: 'Argentum Sans';
+}
+
+
+{% comment %} .custom span.money {
+    font-size: 25px;
+    font-weight: 600;
+} {% endcomment %}
+
+.product-card:hover .offer-sticker {
+  opacity: 1;
+}
+
+.product-card:hover .add-to-cart {
+  background: #005f5f;
+ color: #FFD86E;
+  border-color: #005f5f;
+  transform: scale(1.05); 
+}
+
+.product-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+  padding: 15px;
+  transition: all 0.3s ease;
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.offer-img {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  display: none; 
+  z-index: 2;
+}
+
+.offer-img img {
+  width: 100%;
+  height: auto;
+}
+
+
+.qty-btn:hover {
+  background: #ddd;
+}
+
+.product-card:hover .offer-img {
+  display: block;
+}
+
+.product-card:hover .quantity-box {
+  display: flex;
+}
+
+.offer-sticker {
+    position: absolute;
+    right: 0%;
+    width: 80px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    bottom: 180px;
+}
+
+.price-qty-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.product-price .compare-price {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 14px;
+  margin-left: 5px;
+}
+
+
+.quantity-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qty-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  border: 1px solid #000;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.qty-controls input {
+  width: 35px;
+  height: 28px;
+  text-align: center;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* --- Buttons --- */
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: #f5f5d0; /* light yellow like screenshot */
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+
+.qty-btn:hover {
+  background: #e0dfb8;
+}
+
+
+
+.quantity-box {
+  display: flex;
+  align-items: center;
+  font-size: 14px; /* Smaller text */
+}
+
+.qty-label {
+  font-weight: bold;
+  margin-right: 6px;
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  overflow: hidden;
+ 
+}
+.product-benefits {
+    {% comment %} background: #ECF0CD; {% endcomment %}
+    border-radius: 20px;
+    font-size: 13px;
+    font-family: 'Argentum Sans';
+    color: #2D2D2D;
+    padding-block: 5px;
+}
+
+.qty-controls input::-webkit-outer-spin-button,
+.qty-controls input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.product-price {
+    color: #222;
+    margin-bottom: 0px;
+    font-size: 14px;
+}
+
+.qty-btn {
+    /* width: 10px !important; */
+    /* height: 10px !important; */
+    border: none;
+    background-color: #f4f4d1;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 28px;
+    border: 1px solid #000;
+    padding: 0px;
+}
+.qty-controls input[type="number"] {
+    width: 38px;
+    height: 20px;
+    border: none;
+    text-align: center;
+    font-size: 12px;
+    outline: none;
+    background-color: transparent;
+    -moz-appearance: textfield;
+}
+
+
+.product-card .quantity-box {
+  display: none;
+}
+
+
+.product-card:hover .quantity-box {
+  display: flex;
+}
+span.money {
+    font-size: 18px;
+    font-family: 'Argentum Sans';
+    font-weight: 600;
+}
+span.compare-price .money {
+    font-size: 14px;
+    font-family: 'Argentum Sans';
+    color: #00000057;
+    font-weight: 400;
+}
+
+.price-qty-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+
+.add-to-cart {
+    display: inline-block;
+    padding: 14px 42px;
+    background-color: transparent;
+    color: #006D77;
+    text-decoration: none;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    width: 100%;
+    border: 1px solid #005f5f;
+    color: #005f5f;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    font-family: 'Argentum Sans';
+    letter-spacing: 1px;
+}
+.add-to-cart:hover {
+    display: inline-block;
+    padding: 14px 42px;
+    background-color: #005f5f;
+    color: #FFD86E;
+    text-decoration: none;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    width: 100%;
+    transform: scale(1.05);
+    font-family: 'Argentum Sans';
+    letter-spacing: 1px;
+}
+
+
+.offer-img img {
+    width: 100%;
+    height: auto;
+    min-width: 125px;
+}
+.product-title {
+    font-weight: 700;
+    margin-bottom: 15px;
+    font-size: 18px;
+    color: #2D2D2D;
+    line-height: 100%;
+    font-family: 'Argentum Sans';
+    text-transform: uppercase;
+    margin-top: 20px;
+}
+{% comment %} .offer-sticker {
+    position: absolute;
+    right: -46%;
+    width: 80px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    bottom: 165px;
+} {% endcomment %}
+
+.offer-sticker {
+    position: absolute;
+    right: -42px;
+    width: 80px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    bottom: -55px;
+}
+.image-part {
+    position: relative;
+}
+.product-benefits {
+    border-radius: 20px;
+    font-size: 13px;
+    font-family: 'Argentum Sans';
+    color: #2D2D2D;
+    padding-block: 5px;
+    min-height: 30px;
+}
+.popular-tag {
+    display: inline-block;
+    background: #ff6600;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 0px 30px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    position: absolute;
+    left: 32%;
+    font-family: 'Argentum Sans';
+    color: #FFD86E;
+    top: 0%;
+    z-index: 1;
+}
+
+.product-card:hover {
+    transform: scale(1.1);
+    z-index: 2;
+}
+
+@media(max-width:767px){
+
+.new-testimonial-heading-normal1 {
+    font-size: 24px;
+}
+
+.new-testimonial-heading-highlight1 {
+    font-size: 24px;
+}
+img.new-testimonial-small-icon1 {
+    position: absolute;
+    right: -4%;
+    bottom: 0px;
+}
+.tabs {
+
+    gap: 18px !important;
+    
+}
+
+}
+</style>
+
+<div class="product-tabs-container page-width">
+
+
+ <div class="new-testimonial-head-part1">
+      <h3 class="new-testimonial-heading-normal1" style="color: {{ section.settings.customer_heading_color }};">{{ section.settings.heading_main }}</h3>
+      <div class="new-testimonial-highlight-yellow1">
+        <h2 class="new-testimonial-heading-highlight1" style="background-color: {{ section.settings.highlight_bg_color }}; color: {{ section.settings.highlight_text_color }};">
+          {{ section.settings.highlight_text }}
+        </h2>
+      </div>
+
+      {% if section.settings.small_icon %}
+        <img src="{{ section.settings.small_icon | img_url: 'master'}}" alt="Small Icon" class="new-testimonial-small-icon1" />
+      {% endif %}
+    </div>
+
+
+
+  <div class="tabs">
+    {% for block in section.blocks %}
+      <div class="tab-button {% if forloop.first %}active{% endif %}" data-tab="tab-{{ block.id }}">
+        {{ block.settings.tab_title }}
+      </div>
+    {% endfor %}
+  </div>
+
+  {% for block in section.blocks %}
+    <div class="tab-content {% if forloop.first %}active{% endif %}" id="tab-{{ block.id }}">
+      {% assign collection = block.settings.collection %}
+      {% if collection != blank %}
+        {% assign limit = block.settings.product_limit %}
+        {% for product in collections[collection].products limit: limit %}
+
+          
+<div class="product-card">
+
+  {% if product.metafields.custom.popular_tag != blank %}
+    <span class="popular-tag">{{ product.metafields.custom.popular_tag }}</span>
+  {% endif %}
+
+  <div class="image-part">
+  <a href="{{ product.url }}">
+    <img src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.title }}">
+  </a>
+
+  <div class="offer-img">
+    <img src="https://cdn.shopify.com/s/files/1/0625/5476/7539/files/Group_1599.png?v=1758867923" alt="Offer" class="offer-sticker">
+  </div>
+  </div>
+
+  <div class="product-title">{{ product.title }}</div>
+
+
+  <div class="product-benefits" style=" {% if product.metafields.custom.benefits != blank %} background: #ECF0CD; {% endif %}" >
+    {{ product.metafields.custom.benefits }}
+  </div>
+
+ 
+
+  <div class="product-bottom">
+    <div class="price-qty-wrap">
+      <div class="product-price">
+  <span class="current-price">{{ product.price | money_without_trailing_zeros }}</span>
+  {% if product.compare_at_price > product.price %}
+    <span class="compare-price">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
+  {% endif %}
+</div>
+
+
+      <!-- QTY selector hidden by default -->
+      <div class="quantity-box">
+        <span class="qty-label">QTY:</span>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn minus">-</button>
+          <input type="number" name="quantity" value="1" min="1">
+          <button type="button" class="qty-btn plus">+</button>
+        </div>
+      </div>
+    </div>
+
+    <form method="post" action="/cart/add">
+      <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+      <button type="submit" class="add-to-cart">Add to Cart</button>
+    </form>
+  </div>
+</div>
+
+
+
+        {% endfor %}
+      {% else %}
+        <p>No collection selected for this tab.</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const tabs = document.querySelectorAll(".tab-button");
+    const contents = document.querySelectorAll(".tab-content");
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", function () {
+        const targetId = this.dataset.tab;
+
+        tabs.forEach(t => t.classList.remove("active"));
+        this.classList.add("active");
+
+        contents.forEach(c => {
+          c.classList.remove("active");
+          if (c.id === targetId) {
+            c.classList.add("active");
+          }
+        });
+      });
+    });
+  });
+</script>
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Select all product cards with quantity boxes
+  const productCards = document.querySelectorAll('.product-card');
+
+  productCards.forEach(card => {
+    const qtyInput = card.querySelector('.quantity-box input[name="quantity"]');
+    const minusBtn = card.querySelector('.qty-btn.minus');
+    const plusBtn = card.querySelector('.qty-btn.plus');
+    const form = card.querySelector('form');
+    let hiddenQty = form.querySelector('input[name="quantity"]');
+
+    // If the form doesn't have a quantity input, create one
+    if (!hiddenQty) {
+      hiddenQty = document.createElement('input');
+      hiddenQty.type = 'hidden';
+      hiddenQty.name = 'quantity';
+      hiddenQty.value = qtyInput.value;
+      form.appendChild(hiddenQty);
+    }
+
+    // Decrease quantity
+    minusBtn.addEventListener('click', () => {
+      let current = parseInt(qtyInput.value);
+      if (current > 1) {
+        qtyInput.value = current - 1;
+        hiddenQty.value = qtyInput.value; // update form
+      }
+    });
+
+    // Increase quantity
+    plusBtn.addEventListener('click', () => {
+      let current = parseInt(qtyInput.value);
+      qtyInput.value = current + 1;
+      hiddenQty.value = qtyInput.value; // update form
+    });
+
+    // If user types manually in the input
+    qtyInput.addEventListener('input', () => {
+      let current = parseInt(qtyInput.value);
+      if (isNaN(current) || current < 1) current = 1;
+      qtyInput.value = current;
+      hiddenQty.value = current;
+    });
+  });
+});
+</script>
+
+
+
